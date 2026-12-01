@@ -196,7 +196,7 @@ importers:
         version: 0.45.4(@cloudflare/workers-types@5.20261129.1)
       image-size:
         specifier: ^2.0.4
-        version: 2.2.0
+        version: 2.3.0
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -2288,8 +2288,8 @@ packages:
     resolution: {integrity: sha512-0c3zcBRlWmcKhcIQWckzkYncJRv5HHB8O32wO/FcWL8DDXWDJgiEF6SX9ThbTv5h/eZ+xJK+VvDjjQ+cQJhp3Q==}
     engines: {node: '>= 4'}
 
-  image-size@2.2.0:
-    resolution: {integrity: sha512-93QTtmEv0UD26RTJfmxQvWzhlauWO1TizNPjCumqzlACXYmI7TlwRWWT2+M4at7kZwnj+WkMOW9XKI76eX0dWw==}
+  image-size@2.3.0:
+    resolution: {integrity: sha512-OirTT5/ya5cES3zMK1MHMIZMI+ibRSbLLoggn6dKJxdGI257GjXjmTz2+a5DzCSXrItGJuJb9H4pWYVMtUQ5JQ==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -4837,7 +4837,7 @@ snapshots:
 
   ignore@7.0.17: {}
 
-  image-size@2.2.0: {}
+  image-size@2.3.0: {}
 
   import-fresh@3.3.1:
     dependencies:
