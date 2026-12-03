@@ -157,17 +157,22 @@ describe('adversarial delivery in the actual Worker runtime', () => {
     ];
     const attempts = await Promise.all(
       ['GET', 'HEAD'].flatMap((method) =>
-        conditions.map((headers) =>
-          get(`/${slug}?preview&download`, { method, headers }),
-        ),
+        conditions.map(async (headers) => {
+          const response = await get(`/${slug}?preview&download`, {
+            method,
+            headers,
+          });
+          const body = method === 'GET' ? await response.text() : response.body;
+          return { method, response, body };
+        }),
       ),
     );
-    for (const response of attempts) {
+    for (const { method, response, body } of attempts) {
       expect(response.status).toBe(404);
       expect(response.headers.get('ETag')).toBeNull();
       expect(response.headers.get('Content-Range')).toBeNull();
       expect(response.headers.get('Cache-Control')).toBe('private, no-store');
-      expect(['', 'Not found']).toContain(await response.text());
+      expect(body).toBe(method === 'GET' ? 'Not found' : null);
     }
     expect(await bucket.head(slug)).not.toBeNull();
   });

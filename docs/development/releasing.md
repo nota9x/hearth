@@ -69,10 +69,11 @@ it; do not delete history to fit the initial configuration. Workflow files must
 exist on the base branch before ordinary PR checks can use them. These setup steps
 are maintainer operations, not self-hosting prerequisites.
 
-The PR-title workflow uses `pull_request_target` and checks out only the base SHA;
-do not change it to execute untrusted PR code with credentials. Required title checks
-cannot prevent a maintainer editing the final squash message. Preserve the title;
-metadata rules may add enforcement where available. Workflows do not set up a merge queue.
+The PR-title workflow uses `pull_request` with read-only contents access. It checks
+out the base SHA for the commitlint configuration and dependencies. Required title
+checks cannot prevent a maintainer from editing the final squash message. Preserve
+the title in the merge dialog. Metadata rules may add enforcement where available.
+Workflows do not set up a merge queue.
 
 See [Release Please authentication](https://github.com/googleapis/release-please-action#other-actions-on-release-please-prs)
 and [GitHub immutable releases](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases).

@@ -16,9 +16,11 @@ function stepButton(page: Page, name: string) {
 async function signIn(page: Page) {
   const key = await readFile(process.env.TEST_KEY_FILE!, 'utf8');
   await page.goto('/login');
+  await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
   await page.getByLabel('Your API key').fill(key);
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   await expect(page).toHaveURL(/\/onboarding$/);
+  await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
   return key;
 }
 async function start(page: Page) {
@@ -81,7 +83,9 @@ test('welcomes a new account, saves preferences, reuses its key and completes tr
   ).run();
   await page.getByRole('button', { name: 'Get started', exact: true }).focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Your display name' }),
+  ).toBeFocused();
   await page.getByLabel('Your display name').fill('A new home');
   await page
     .getByRole('button', { name: 'Save & continue', exact: true })
@@ -165,12 +169,14 @@ test('welcomes a new account, saves preferences, reuses its key and completes tr
     'Upload received',
   ]);
   await page.reload();
+  await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
   await expect(
     page.getByRole('button', { name: 'Go to dashboard' }),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Go to dashboard' }).click();
   await expect(page).toHaveURL(baseURL! + '/');
   await page.goto('/settings');
+  await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
   await page
     .getByRole('button', { name: 'Download ShareX configuration' })
     .click();
@@ -244,6 +250,7 @@ test('resumes after refresh with manual key fallback, preserved drafts when goin
     page.getByLabel('Current API key', { exact: true }),
   ).toBeVisible();
   await page.reload();
+  await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
   await expect(page.getByLabel('Current API key', { exact: true })).toBeEmpty();
   await page
     .getByRole('button', { name: 'Check an image', exact: true })

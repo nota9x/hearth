@@ -75,20 +75,20 @@ async function launch(scenario: string, mode = 'development') {
 
 describe('launcher lifecycle', () => {
   it.each(['development', 'preview'])(
-    'starts maintenance before web in %s, reports readiness, and drains final stderr on shutdown',
+    'starts maintenance, web, and delivery in order in %s and drains final stderr on shutdown',
     async (mode) => {
       const { stdout, stderr, code } = await launch('success', mode);
       expect(code, stderr).toBe(0);
-      const delivery = stdout.search(/\[delivery\]\s+READY/);
-      const maintenance = stdout.search(/\[maintenance\]\s+READY/);
-      const web = stdout.search(/\[web\]\s+READY/);
-      expect(delivery).toBeGreaterThan(stdout.indexOf('booting web'));
-      expect(stdout.indexOf('booting web')).toBeGreaterThan(maintenance);
-      expect(stdout.indexOf('booting delivery')).toBeGreaterThan(maintenance);
-      expect(web).toBeGreaterThan(maintenance);
-      for (const component of ['web', 'delivery', 'maintenance']) {
+      let previousReady = -1;
+      for (const component of ['maintenance', 'web', 'delivery']) {
+        const boot = stdout.indexOf(`booting ${component}`);
+        const ready = stdout.search(
+          new RegExp(String.raw`\[${component}\]\s+READY`),
+        );
+        expect(boot, stdout).toBeGreaterThan(previousReady);
+        expect(ready, stdout).toBeGreaterThan(boot);
         expect(stderr).toContain(`final diagnostic ${component}`);
-        expect(stdout).toContain(`booting ${component}`);
+        previousReady = ready;
       }
       expect(stdout).toContain('All services stopped');
       expect(stdout).not.toContain('\u{1B}');
@@ -118,6 +118,7 @@ describe('launcher lifecycle', () => {
     expect(code).toBe(1);
     expect(stderr).toContain('web did not start within 60 seconds');
     expect(stderr).toContain('final diagnostic web');
+    expect(stdout).not.toContain('booting delivery');
     expect(stdout).not.toContain('All services ready');
   });
 });
