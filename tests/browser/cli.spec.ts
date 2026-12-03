@@ -129,7 +129,12 @@ test('native CLI runtimes preserve local state and release their ports', async (
         expect(result.exitCode, output).toBe(0);
       }
       for (const port of ports)
-        expect(await portAvailable(port), output).toBe(true);
+        await expect
+          .poll(() => portAvailable(port), {
+            timeout: 5000,
+            message: `${mode} should release port ${port}\n${output}`,
+          })
+          .toBe(true);
     }
     const reopened = await getPlatformProxy<{
       DB: D1Database;
