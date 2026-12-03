@@ -1,7 +1,7 @@
 /* eslint-disable playwright/no-conditional-in-test -- Check the disposable directory before recursive cleanup. */
 /* eslint-disable unicorn/no-await-expression-member -- Poll native HTTP responses directly in runtime assertions. */
+import { randomInt } from 'node:crypto';
 import { cp, mkdtemp, rm, symlink } from 'node:fs/promises';
-import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -13,24 +13,23 @@ import { portAvailable } from '../../cli/development/ports';
 import { expect, test } from '../helpers/browser';
 import { migrateDatabase } from '../helpers/database';
 
+async function cliPorts() {
+  // Stay below the ephemeral range used by local Worker runtime listeners.
+  for (let attempt = 0; attempt < 20; attempt++) {
+    const first = randomInt(20_000, 29_998);
+    const ports = [first, first + 1, first + 2];
+    const available = await Promise.all(
+      ports.map((port) => portAvailable(port)),
+    );
+    if (available.every(Boolean)) return ports;
+  }
+  throw new Error('Could not find three local ports for the CLI smoke test.');
+}
+
 test('native CLI runtimes preserve local state and release their ports', async () => {
   test.setTimeout(180_000);
   const root = process.cwd();
   const destination = await mkdtemp(path.join(tmpdir(), 'hearth cli-'));
-  const ports = await Promise.all(
-    Array.from({ length: 3 }, async () => {
-      const server = createServer();
-      await new Promise<void>((resolve) =>
-        server.listen(0, '127.0.0.1', resolve),
-      );
-      const address = server.address();
-      if (!address || typeof address === 'string')
-        throw new Error('Missing test listener');
-      await new Promise<void>((resolve) => server.close(() => resolve()));
-      return address.port;
-    }),
-  );
-  const origin = `http://127.0.0.1:${ports[0]}`;
   try {
     for (const relative of [
       'cli',
@@ -72,6 +71,8 @@ test('native CLI runtimes preserve local state and release their ports', async (
     } finally {
       await proxy.dispose();
     }
+    const ports = await cliPorts();
+    const origin = `http://127.0.0.1:${ports[0]}`;
     for (const mode of ['dev', 'preview']) {
       let output = '';
       const child = execa(

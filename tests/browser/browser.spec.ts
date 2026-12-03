@@ -18,6 +18,7 @@ test('global drops, targeted refresh and visible select all work together', asyn
   await configureDeliveryDomain(request, baseURL!, 'shots.localhost', true);
   const name = `drop-123456789`;
   await page.goto('/settings');
+  await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
   await page
     .getByRole('textbox', { name: 'Display name', exact: true })
     .fill('Unsaved preference');
@@ -101,6 +102,7 @@ test('global drops, targeted refresh and visible select all work together', asyn
   ).toHaveValue('Unsaved preference');
   page.once('dialog', (dialog) => dialog.accept());
   await page.goto(`/images?q=${name}`);
+  await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
   const selectAll = page.getByRole('button', {
     name: 'Select all',
     exact: true,
@@ -225,12 +227,14 @@ test('image actions download originals and delete in the background with partial
     ids.push(z.object({ id: z.string() }).parse(await response.json()).id);
   }
   await page.goto(`/images/${ids[0]}`);
+  await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
   const singleDownload = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download', exact: true }).click();
   const single = await singleDownload;
   expect(single.suggestedFilename()).toBe(name);
   expect(await readFile(await single.path())).toEqual(bytes);
   await page.goto(`/images?q=${name.split(' ', 1)[0]}`);
+  await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
   const toolbar = page.getByRole('group', { name: 'Selected image actions' });
   await expect(toolbar).toHaveCount(0);
   const cardDownload = page.waitForEvent('download');
@@ -518,6 +522,7 @@ test('audit search composes filters, paginates and retains navigation state', as
     json_object('version',1,'actorName','Fixture Investigator','targetName','Evidence '||x),2000000000+x FROM n`,
   ).run();
   await page.goto('/admin/audit-log');
+  await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
   const search = page.getByRole('textbox', { name: 'Search audit events' });
   const pager = page.getByRole('navigation', {
     name: 'Pagination',
@@ -530,6 +535,7 @@ test('audit search composes filters, paginates and retains navigation state', as
   await expect(page).toHaveURL(/page=2/);
   await expect(page.locator('details.audit-entry')).toHaveCount(10);
   await page.reload();
+  await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
   await expect(search).toHaveValue('Evidence');
   await page.locator('summary[title="Filter audit events"]').click();
   await page
@@ -541,6 +547,7 @@ test('audit search composes filters, paginates and retains navigation state', as
     .fill('Fixture Investigator');
   await expect(page).toHaveURL(/actor=Fixture/);
   await page.reload();
+  await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
   await page.locator('summary[title="Filter audit events"]').click();
   await expect(page.getByRole('textbox', { name: 'Actor / user' })).toHaveValue(
     'Fixture Investigator',
@@ -553,6 +560,7 @@ test('audit search composes filters, paginates and retains navigation state', as
     .click();
   await expect(page).toHaveURL(baseURL + '/images');
   await page.goBack();
+  await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
   await expect(page).toHaveURL(filtered);
   await expect(search).toHaveValue('Evidence');
   await search.fill('not-found');

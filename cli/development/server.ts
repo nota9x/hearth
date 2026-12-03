@@ -391,16 +391,11 @@ export async function startServer(
         `Ready on http://${config.dev.ip}:${config.dev.port}`,
       );
     };
-    // The SvelteKit platform proxy resolves external bindings when it starts.
-    const maintenanceFirst = selected.includes('maintenance');
-    if (maintenanceFirst) await startService('maintenance');
-    await Promise.all(
-      selected
-        .filter(
-          (component) => !(maintenanceFirst && component === 'maintenance'),
-        )
-        .map((component) => startService(component)),
-    );
+    // Web resolves its maintenance binding during startup. Open shared local
+    // storage one service at a time to avoid SQLite initialization races.
+    for (const component of ['maintenance', 'web', 'delivery'] as const) {
+      if (selected.includes(component)) await startService(component);
+    }
     if (stopping) return;
     if (selected.includes('maintenance'))
       scheduler = startScheduler(
