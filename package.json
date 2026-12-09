@@ -66,7 +66,7 @@
     "eslint-plugin-unicorn": "^80.0.0",
     "execa": "10.2.1",
     "globals": "^17.13.0",
-    "lefthook": "2.3.1",
+    "lefthook": "2.3.2",
     "log-update": "^8.0.0",
     "miniflare": "5.20261023.3-beta",
     "prettier": "^3.9.10",
