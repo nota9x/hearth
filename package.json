@@ -68,7 +68,7 @@
     "globals": "^17.13.0",
     "lefthook": "2.3.2",
     "log-update": "^8.0.0",
-    "miniflare": "5.20261023.3-beta",
+    "miniflare": "5.20261207.1",
     "prettier": "^3.9.10",
     "prettier-plugin-svelte": "^4.1.1",
     "typescript": "^6.0.3",
