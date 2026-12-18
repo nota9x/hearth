@@ -4,12 +4,15 @@ import { stripVTControlCharacters, styleText } from 'node:util';
 import { createLogUpdate } from 'log-update';
 import wrapAnsi from 'wrap-ansi';
 
+import { ansiEscape, hearthBadge, resetStyle } from '../project.ts';
 import type { Component, ServerMode } from './config.ts';
 
 type Service = Component | 'dev' | 'preview';
 type Status = 'START' | 'READY' | 'INFO' | 'WARN' | 'ERROR' | 'STOP' | 'DONE';
 export type ServiceState = 'starting' | 'ready' | 'failed' | 'stopped';
 
+const hideCursor = `${ansiEscape}[?25l`;
+const showCursor = `${ansiEscape}[?25h`;
 const serviceColors = {
   web: 'cyan',
   delivery: 'green',
@@ -97,7 +100,7 @@ export class DevelopmentConsole {
       `${this.paint(['bold', 'yellow'], 'hearth')}  ${this.paint('dim', 'Copyright (C) 2026')}  ${this.paint(['bold', 'cyan'], 'a9x Development')}`,
     );
     if (this.interactive) {
-      output.write('\u{1B}[?25l');
+      output.write(hideCursor);
       output.on('resize', this.resize);
       this.animation = setInterval(() => {
         this.frame = (this.frame + 1) % frames.length;
@@ -118,9 +121,7 @@ export class DevelopmentConsole {
   }
 
   private banner() {
-    const badge = this.colors
-      ? '\u{1B}[1;38;2;22;19;17;48;2;196;113;74m hearth \u{1B}[0m'
-      : ' hearth ';
+    const badge = this.colors ? hearthBadge : ' hearth ';
     return `  ${badge}  ${this.paint('bold', this.mode === 'preview' ? 'Production Preview' : 'Development Server')}`;
   }
 
@@ -268,7 +269,7 @@ export class DevelopmentConsole {
         'dim',
         new Date().toLocaleTimeString('en-GB', { hour12: false }),
       );
-      const line = `  ${time}  ${label} ${badge}  ${text}${this.colors ? '\u{1B}[0m' : ''}`;
+      const line = `  ${time}  ${label} ${badge}  ${text}${this.colors ? resetStyle : ''}`;
       if (this.interactive && !this.closed) this.logs.push(line);
       else (stderr ? this.errors : this.output).write(`${line}\n`);
     }
@@ -303,7 +304,7 @@ export class DevelopmentConsole {
       else this.update.clear();
       this.logs = [];
       this.update.done();
-      this.output.write('\u{1B}[?25h');
+      this.output.write(showCursor);
     }
     const input = createInterface({
       input: process.stdin,
@@ -321,7 +322,7 @@ export class DevelopmentConsole {
       input.close();
       this.paused = false;
       if (this.interactive && !this.closed) {
-        this.output.write('\u{1B}[?25l');
+        this.output.write(hideCursor);
         this.render();
       }
     }
@@ -337,7 +338,7 @@ export class DevelopmentConsole {
     this.closed = true;
     if (this.interactive) {
       this.update.done();
-      this.output.write('\u{1B}[?25h');
+      this.output.write(showCursor);
     }
     await Promise.all(
       [this.output, this.errors].map(

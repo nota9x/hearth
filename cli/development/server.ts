@@ -1,11 +1,12 @@
 /* eslint-disable unicorn/prefer-await -- Attach child completion and configuration updates without blocking concurrent services. */
-import { watch } from 'node:fs';
-import { access } from 'node:fs/promises';
+import { existsSync, watch } from 'node:fs';
+import { access, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { createInterface } from 'node:readline';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parseEnv } from 'node:util';
 
 import { execa } from 'execa';
 
@@ -259,6 +260,12 @@ export async function startServer(
         vite ? 'Starting Vite…' : 'Starting Worker…',
       );
       if (interactive) await dashboard.close();
+      // The adapter's platform proxy runs outside the web config directory.
+      const secrets = path.join(config.directory, '.dev.vars');
+      const turnstile =
+        vite && existsSync(secrets)
+          ? parseEnv(await readFile(secrets, 'utf8')).TURNSTILE_SECRET_KEY
+          : undefined;
       const child = execa(
         process.execPath,
         [
@@ -272,6 +279,7 @@ export async function startServer(
           cwd: config.directory,
           env: {
             HEARTH_LOCAL_CONFIG: current.files.web,
+            ...(turnstile && { TURNSTILE_SECRET_KEY: turnstile }),
             FORCE_COLOR:
               process.env.NO_COLOR === undefined
                 ? dashboard.colors

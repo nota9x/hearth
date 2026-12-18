@@ -12,8 +12,7 @@ export function storageLimitInput(bytes: number) {
         : 'MB';
   const value = BigInt(bytes),
     divisor = BigInt(storageUnits[unit]);
-  const fraction = (value % divisor)
-    .toString()
+  const fraction = String(value % divisor)
     .padStart(Math.log10(storageUnits[unit]), '0')
     .replace(/0+$/, '');
   return {

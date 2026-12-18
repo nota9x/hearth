@@ -14,8 +14,8 @@ trustPolicyExclude:
   - chokidar@4.0.3
 trustLockfile: false
 overrides:
-  # Keep Drizzle Kit's legacy loader on the same patched esbuild as Drizzle Kit.
-  '@esbuild-kit/core-utils>esbuild': 0.25.12
+  # Use the workspace's patched esbuild for Drizzle Kit's legacy loader.
+  '@esbuild-kit/core-utils>esbuild': 0.28.2
 allowBuilds:
   lefthook: true
   esbuild: true

@@ -1,5 +1,3 @@
-import { fileURLToPath } from 'node:url';
-
 import adapter from '@sveltejs/adapter-cloudflare';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
@@ -8,13 +6,8 @@ export default defineConfig({
   plugins: [
     sveltekit({
       adapter: adapter({
-        config: process.env.HEARTH_LOCAL_CONFIG,
-        platformProxy: {
-          persist: {
-            path: fileURLToPath(new URL('.wrangler/state/v3', import.meta.url)),
-          },
-          remoteBindings: false,
-        },
+        persistState: { path: '.wrangler/state' },
+        remoteBindings: false,
       }),
       // hooks.server enforces exact APP_ORIGIN for cookies; ShareX uses bearer auth without Origin.
       csrf: { trustedOrigins: ['*'] },

@@ -11,7 +11,7 @@ if (
   fs.access = (file, ...options) =>
     String(file)
       .replaceAll('\\', '/')
-      .endsWith('.svelte-kit/cloudflare/worker/index.js')
+      .endsWith('.cloudflare/output/v1/workers/default/bundle/index.js')
       ? Promise.resolve()
       : access(file, ...options);
   const spawn = childProcess.spawn;

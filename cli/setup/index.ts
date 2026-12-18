@@ -27,7 +27,7 @@ import {
   root,
   validateHostnames,
 } from '../production-config.ts';
-import { projects, webWorkerEntry } from '../project.ts';
+import { hearthBadge, projects, webWorkerEntry } from '../project.ts';
 import {
   Cloudflare,
   databaseSchema,
@@ -431,9 +431,7 @@ async function runSetup(advanced: boolean, remove = false) {
     process.env.NO_COLOR === undefined &&
     process.env.NODE_DISABLE_COLORS === undefined &&
     process.env.FORCE_COLOR !== '0';
-  const badge = colors
-    ? '\u{1B}[1;38;2;22;19;17;48;2;196;113;74m hearth \u{1B}[0m'
-    : ' hearth ';
+  const badge = colors ? hearthBadge : ' hearth ';
   const paint = (format: Parameters<typeof styleText>[0], text: string) =>
     colors ? styleText(format, text, { validateStream: false }) : text;
   prompts.intro(

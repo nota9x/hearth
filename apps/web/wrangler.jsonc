@@ -10,7 +10,7 @@
   ],
   "assets": {
     "binding": "ASSETS",
-    "directory": ".svelte-kit/cloudflare/client",
+    "directory": ".cloudflare/output/v1/workers/default/assets",
   },
   "vars": {
     "ENVIRONMENT": "development",

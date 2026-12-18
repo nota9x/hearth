@@ -100,7 +100,7 @@ manifests. Use Node 26 LTS (`^26.13.1`, CI follows the latest compatible release
   the action in `tests/integration/audit.test.ts`; see
   `docs/development/architecture.md#audit-requirements`.
 - Local runtime creates shared state at `apps/web/.wrangler/state`: Wrangler `--persist-to` takes
-  that parent; the SvelteKit platform proxy takes its `/v3` subdirectory. Keep
+  that parent; the SvelteKit adapter appends `/v3` to the same parent. Keep
   local D1/R2 identifiers aligned. Sign in at `http://127.0.0.1:5173`.
 - Checked-in `wrangler.jsonc` files are local settings. Production setup uses
   `pnpm configure` and ignored `production.local.jsonc`; consult deployment docs.

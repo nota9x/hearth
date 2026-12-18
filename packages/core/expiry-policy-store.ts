@@ -21,12 +21,9 @@ export async function getEffectiveExpiryPolicy(
   binding: D1Database,
   user: User,
 ) {
-  const [current] = await database(binding)
+  const [current = user] = await database(binding)
     .select()
     .from(users)
     .where(eq(users.id, user.id));
-  return resolveExpiryPolicy(
-    await getInstanceExpiryPolicy(binding),
-    current ?? user,
-  );
+  return resolveExpiryPolicy(await getInstanceExpiryPolicy(binding), current);
 }

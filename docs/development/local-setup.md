@@ -95,10 +95,11 @@ over the terminal from Hearth's dashboard.
 ## Persistence and hostnames
 
 All services share `apps/web/.wrangler/state/v3`, with matching local database IDs
-and bucket names. Wrangler `--persist-to` takes the parent
-`apps/web/.wrangler/state`; the SvelteKit platform proxy takes its `/v3` subdirectory.
-Keep this distinction for ad hoc commands. Restarting preserves state; do not delete
-it casually to resolve an error.
+and bucket names. Both Wrangler `--persist-to` and the SvelteKit adapter's
+`persistState` take the parent directory `apps/web/.wrangler/state` and append
+`/v3`. The adapter reads the web Worker's local bindings through
+`apps/web/cloudflare.config.ts`. Restarting preserves state. Avoid deleting it
+to resolve an error.
 
 Sign in using `127.0.0.1:5173`. Session cookies belong to that hostname and exact-origin
 checks reject dashboard mutations through `shots.localhost:5173`. Delivery is separate:

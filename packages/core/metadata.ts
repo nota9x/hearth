@@ -6,6 +6,8 @@ import { stripJpeg } from './metadata/jpeg';
 import { stripPng } from './metadata/png';
 import { stripWebp, type WebpHeader } from './metadata/webp';
 
+const pngSignature = [137, 80, 78, 71, 13, 10, 26, 10];
+
 export function sanitizeImage(source: AsyncIterable<Uint8Array>) {
   const webp: WebpHeader = {};
   async function* bytes() {
@@ -15,10 +17,7 @@ export function sanitizeImage(source: AsyncIterable<Uint8Array>) {
       reader.unread(signature);
       if (signature[0] === 255 && signature[1] === 216)
         yield* stripJpeg(reader);
-      else if (
-        signature[0] === 137 &&
-        text(signature.subarray(1, 8)) === 'PNG\r\n\u{1A}\n'
-      )
+      else if (pngSignature.every((byte, index) => signature[index] === byte))
         yield* stripPng(reader);
       else if (
         text(signature.subarray(0, 4)) === 'RIFF' &&

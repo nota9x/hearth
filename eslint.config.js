@@ -14,6 +14,7 @@ export default defineConfig(
   globalIgnores([
     '**/node_modules/**',
     '**/.svelte-kit/**',
+    '**/.cloudflare/**',
     '**/.wrangler/**',
     '**/dist/**',
     '**/build/**',
@@ -125,6 +126,8 @@ export default defineConfig(
     files: ['tests/**/*.test.ts'],
     extends: [vitest.configs.recommended],
     rules: {
+      // Escaped code points are literal test inputs.
+      'unicorn/no-magic-escape-sequences': 'off',
       'vitest/valid-expect': ['error', { maxArgs: 2 }],
       // Test setup assigns module-scope fixture handles.
       'unicorn/no-top-level-assignment-in-function': 'off',
