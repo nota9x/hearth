@@ -233,7 +233,7 @@ importers:
         version: 0.2.2
       croner:
         specifier: ^11.1.0
-        version: 11.1.0
+        version: 11.2.0
       drizzle-kit:
         specifier: ^0.31.11
         version: 0.31.11
@@ -1774,8 +1774,8 @@ packages:
       typescript:
         optional: true
 
-  croner@11.1.0:
-    resolution: {integrity: sha512-M22AqGQpnUb35pzV2lu0VNH4M0DzUrcqzkI71K8u6OtbVmkIWH4Jkb+2jwqi1kAooaNezm5AbErJizspj6k4qw==}
+  croner@11.2.0:
+    resolution: {integrity: sha512-+Aq6/3KuXdJLKVS7sjykUMyqgfIOogCJwcaqhB/6QU/toTrOnEWNhr5EPblhms5Wx+rlOr63N9m7al6lQR0NrQ==}
     engines: {node: '>=18.0'}
 
   cross-spawn@7.1.2:
@@ -4377,7 +4377,7 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
-  croner@11.1.0: {}
+  croner@11.2.0: {}
 
   cross-spawn@7.1.2:
     dependencies:
