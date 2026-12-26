@@ -298,8 +298,8 @@ importers:
   apps/web:
     dependencies:
       '@fontsource-variable/bitter':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@hearth/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -927,8 +927,8 @@ packages:
   '@fastify/busboy@3.2.7':
     resolution: {integrity: sha512-IVR+ecpSAJX1VOn0VsDccT8dIqgekrpzxgDrZxdZoz+DCYh3OyYyaBS52zsz+qu6ruPeMrFo2fjZoMvp8SLYnQ==}
 
-  '@fontsource-variable/bitter@5.3.1':
-    resolution: {integrity: sha512-vfzg0lU7f3WKKNyFxFKFu9ScZqGUOmHoHr5hlZ4r5VrxDwAir8DHK73xEiFHoJ+ntag3EAW5Z16U81jDMEe6Jw==}
+  '@fontsource-variable/bitter@6.0.0':
+    resolution: {integrity: sha512-stMm61bKGbM4UGzmnYpZtxh+S/mjf/Q7hkJxVna9qbTLchJzLjVFGh+HkQDsimeaHZnSbOwGL9VdckHhOeEd9w==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -3523,7 +3523,7 @@ snapshots:
 
   '@fastify/busboy@3.2.7': {}
 
-  '@fontsource-variable/bitter@5.3.1': {}
+  '@fontsource-variable/bitter@6.0.0': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
