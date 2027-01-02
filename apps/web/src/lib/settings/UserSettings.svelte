@@ -312,7 +312,7 @@
   <SettingsSection title="About">
     <div class="settings-about">
       <strong><Flame size={14} />hearth v{version}</strong>
-      <span><Copyright size={14} />Copyright (C) 2026 a9x Development</span>
+      <span><Copyright size={14} />Copyright (C) 2027 a9x Development</span>
       <a
         href="https://www.gnu.org/licenses/gpl-3.0.html"
         target="_blank"
