@@ -2,27 +2,16 @@
 
 ## [0.4.0](https://github.com/nota9x/hearth/compare/v0.3.0...v0.4.0) (2027-01-02)
 
-
 ### Features
 
-* **dev:** configure default local delivery domain ([#58](https://github.com/nota9x/hearth/issues/58)) ([1028541](https://github.com/nota9x/hearth/commit/1028541be4bd50c7e05cdfeef33475a57e7b242c))
-* **release:** publish attested Worker ZIP bundles ([#62](https://github.com/nota9x/hearth/issues/62)) ([41c3d62](https://github.com/nota9x/hearth/commit/41c3d62c1bafd3830f34900189159a7b05618fa8))
-
+- **Local delivery:** Set `127.0.0.1` as the default delivery domain during local bootstrap so you can share images without configuring a domain first. Existing delivery domains stay unchanged. ([#58](https://github.com/nota9x/hearth/pull/58), [1028541](https://github.com/nota9x/hearth/commit/1028541be4bd50c7e05cdfeef33475a57e7b242c))
+- **Prebuilt Workers:** Deploy the web, delivery, and maintenance Workers from separate ZIP files without rebuilding Hearth. Each release includes checksums and signed build provenance. The web bundle also includes static assets and database migrations. ([#62](https://github.com/nota9x/hearth/pull/62), [41c3d62](https://github.com/nota9x/hearth/commit/41c3d62c1bafd3830f34900189159a7b05618fa8))
 
 ### Bug Fixes
 
-* **ci:** stabilize flaky tests and local startup ([#178](https://github.com/nota9x/hearth/issues/178)) ([ae04163](https://github.com/nota9x/hearth/commit/ae04163c741f1a5f4bc92852e859c80fe77c0d03))
-* **cli:** check existing administrator before prompting for name ([cb7a5b8](https://github.com/nota9x/hearth/commit/cb7a5b88ec459d077957c6616964c8f31919a705))
-* **deps:** update dependency [@zip](https://github.com/zip).js/zip.js to v2.25.0 ([#119](https://github.com/nota9x/hearth/issues/119)) ([084f141](https://github.com/nota9x/hearth/commit/084f1412c3a765a3d68a69fcd45e36e976a7435a))
-* **deps:** update dependency [@zip](https://github.com/zip).js/zip.js to v2.25.1 ([#166](https://github.com/nota9x/hearth/issues/166)) ([339d610](https://github.com/nota9x/hearth/commit/339d6100c22e21041d0c6b80432e1787e7e93da5))
-* **deps:** update dependency [@zip](https://github.com/zip).js/zip.js to v2.28.0 ([#234](https://github.com/nota9x/hearth/issues/234)) ([db1335c](https://github.com/nota9x/hearth/commit/db1335ce4d08cd0b68fb4332f8dc4898b466cfa9))
-* **deps:** update dependency [@zip](https://github.com/zip).js/zip.js to v2.28.1 ([#265](https://github.com/nota9x/hearth/issues/265)) ([4f0c591](https://github.com/nota9x/hearth/commit/4f0c59164faf8a9c0a61915820d2436674b3fcf8))
-* **deps:** update dependency [@zip](https://github.com/zip).js/zip.js to v2.28.2 ([#269](https://github.com/nota9x/hearth/issues/269)) ([151007d](https://github.com/nota9x/hearth/commit/151007d219c6c58ce44e4e6e6ed383af0ec44468))
-* **deps:** update dependency [@zip](https://github.com/zip).js/zip.js to v2.29.0 ([#273](https://github.com/nota9x/hearth/issues/273)) ([40c517b](https://github.com/nota9x/hearth/commit/40c517b669ac7c14ab451a54f00bace53660d6c8))
-* **deps:** update dependency [@zip](https://github.com/zip).js/zip.js to v2.30.0 ([#276](https://github.com/nota9x/hearth/issues/276)) ([ac2c329](https://github.com/nota9x/hearth/commit/ac2c3293a38850e4e29e205d0a6f7d2252a66c4f))
-* **deps:** update dependency [@zip](https://github.com/zip).js/zip.js to v2.31.1 ([#285](https://github.com/nota9x/hearth/issues/285)) ([891025a](https://github.com/nota9x/hearth/commit/891025a0b04c95b1b94cb32ecd7f42042bc6c557))
-* **deps:** update dependency [@zip](https://github.com/zip).js/zip.js to v2.33.0 ([#291](https://github.com/nota9x/hearth/issues/291)) ([bb8266b](https://github.com/nota9x/hearth/commit/bb8266bbab3a9f359f576049e8659deb8bb2600b))
-* validate installer delivery verification URLs ([8c23a1e](https://github.com/nota9x/hearth/commit/8c23a1eb0aae4581e181248d7549a6df38930723))
+- **Administrator setup:** Check for an existing administrator before `pnpm bootstrap` asks for a display name. ([cb7a5b8](https://github.com/nota9x/hearth/commit/cb7a5b88ec459d077957c6616964c8f31919a705))
+- **Installer verification:** Check that the saved delivery URL matches the verification image’s domain and alias before requesting it. ([8c23a1e](https://github.com/nota9x/hearth/commit/8c23a1eb0aae4581e181248d7549a6df38930723))
+- **Local startup and tests:** Start services in sequence to prevent simultaneous access to the shared SQLite database. Fix intermittent test failures by reading delivery responses as they arrive and waiting for dashboard and onboarding controls to become interactive. ([#178](https://github.com/nota9x/hearth/pull/178), [ae04163](https://github.com/nota9x/hearth/commit/ae04163c741f1a5f4bc92852e859c80fe77c0d03))
 
 ## [0.3.0](https://github.com/nota9x/hearth/compare/v0.2.0...v0.3.0) (2026-10-23)
 
