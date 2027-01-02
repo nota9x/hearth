@@ -46,27 +46,34 @@ jobs:
           CREATED_ID: ${{ steps.release.outputs.id }}
         run: |
           set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
-            [[ "$GITHUB_REF_TYPE" == tag ]] || { echo 'Recovery must run at the existing release tag.' >&2; exit 1; }
-            tag="$GITHUB_REF_NAME"
-          elif [[ "$CREATED" == true ]]; then
+          # The release-by-tag endpoint only returns published releases.
+          if [[ "$CREATED" == true ]]; then
             [[ "$CREATED_SHA" == "$GITHUB_SHA" ]] || { echo 'Release source differs from this run. Recover at its release tag.' >&2; exit 1; }
+            [[ -n "$CREATED_TAG" ]]
             tag="$CREATED_TAG"
-          elif [[ "$GITHUB_RUN_ATTEMPT" -gt 1 ]]; then
-            # Release Please does not emit release_created again on a complete rerun.
-            drafts=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq ".[] | select(.draft and .target_commitish == \"$GITHUB_SHA\") | .tag_name")
-            [[ -n "$drafts" ]] || exit 0
-            [[ "$drafts" != *$'\n'* ]] || { echo 'Multiple drafts match this commit.' >&2; exit 1; }
-            tag="$drafts"
+            id="$CREATED_ID"
           else
-            exit 0
+            # Dispatch and full reruns have no Release Please outputs.
+            tag=''
+            if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+              [[ "$GITHUB_REF_TYPE" == tag ]] || { echo 'Recovery must run at the existing release tag.' >&2; exit 1; }
+              tag="$GITHUB_REF_NAME"
+            elif [[ "$GITHUB_RUN_ATTEMPT" -eq 1 ]]; then
+              exit 0
+            fi
+            id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
+              jq -r --arg sha "$GITHUB_SHA" --arg tag "$tag" \
+                '.[] | select(.draft and .target_commitish == $sha and ($tag == "" or .tag_name == $tag)) | .id')
+            if [[ -z "$id" && -z "$tag" ]]; then exit 0; fi
           fi
+          [[ "$id" =~ ^[1-9][0-9]*$ ]] || { echo 'Expected exactly one matching release draft.' >&2; exit 1; }
+          release=$(gh api "repos/$GITHUB_REPOSITORY/releases/$id")
+          if [[ -z "$tag" ]]; then tag=$(jq -er .tag_name <<< "$release"); fi
           [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$ ]]
-          release=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag")
-          jq -e --arg tag "$tag" --arg sha "$GITHUB_SHA" --arg id "$CREATED_ID" \
-            '.draft and (.immutable != true) and .tag_name == $tag and .target_commitish == $sha and ($id == "" or (.id | tostring) == $id)' <<< "$release" > /dev/null
+          jq -e --arg tag "$tag" --arg sha "$GITHUB_SHA" --arg id "$id" \
+            '.draft and (.immutable != true) and .tag_name == $tag and .target_commitish == $sha and (.id | tostring) == $id' <<< "$release" > /dev/null
           [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)" == "$GITHUB_SHA" ]]
-          printf 'tag=%s\nsha=%s\nid=%s\n' "$tag" "$GITHUB_SHA" "$(jq -r .id <<< "$release")" >> "$GITHUB_OUTPUT"
+          printf 'tag=%s\nsha=%s\nid=%s\n' "$tag" "$GITHUB_SHA" "$id" >> "$GITHUB_OUTPUT"
 
   bundles:
     needs: release
