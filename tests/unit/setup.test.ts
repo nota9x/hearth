@@ -12,7 +12,6 @@ import {
 } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { setTimeout } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 
 import * as prompts from '@clack/prompts';
@@ -402,18 +401,29 @@ it('cancels a subprocess and its descendant without leaving a helper running', a
   const result = cloudflare
     .run(['wait', file])
     .catch((error: unknown) => error);
-  let child = 0;
-  for (let attempt = 0; !child && attempt < 40; attempt++) {
-    try {
-      child = Number(await readFile(file, 'utf8'));
-    } catch {
-      await setTimeout(50);
-    }
+  let child: number;
+  try {
+    child = await vi.waitFor(
+      async () => {
+        const pid = Number(await readFile(file, 'utf8'));
+        expect(pid).toBeGreaterThan(0);
+        return pid;
+      },
+      { timeout: 2000 },
+    );
+  } finally {
+    cloudflare.controller.abort();
   }
-  expect(child).toBeGreaterThan(0);
-  cloudflare.controller.abort();
   expect(await result).toBeInstanceOf(SetupFailure);
-  expect(() => process.kill(child, 0)).toThrow();
+  // The parent can exit before the OS reaps its descendant.
+  await vi.waitFor(
+    () => {
+      expect(() => process.kill(child, 0)).toThrow(
+        expect.objectContaining({ code: 'ESRCH' }),
+      );
+    },
+    { timeout: 2000 },
+  );
 });
 it.each(['native', 'script'])(
   'builds with a %s package-manager executable',
