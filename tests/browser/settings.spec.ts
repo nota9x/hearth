@@ -212,6 +212,7 @@ test('unsaved navigation can be canceled or discarded without losing history dir
 }) => {
   await signIn(page, request, baseURL!);
   await page.goto('/images');
+  await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
   await page
     .locator('aside')
     .getByRole('link', { name: 'Settings', exact: true })

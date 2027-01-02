@@ -16,6 +16,8 @@ trustLockfile: false
 overrides:
   # Use the workspace's patched esbuild for Drizzle Kit's legacy loader.
   '@esbuild-kit/core-utils>esbuild': 0.28.2
+  # Cloudflare's local tooling pins a vulnerable ws release.
+  'ws@8.23.1': 8.23.4
 allowBuilds:
   lefthook: true
   esbuild: true

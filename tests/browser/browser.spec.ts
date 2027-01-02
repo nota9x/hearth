@@ -677,6 +677,7 @@ test('upload cancellation requires confirmation and preserves completed files', 
   await signIn(page, request, baseURL!);
   await configureDeliveryDomain(request, baseURL!, 'shots.localhost', true);
   await page.goto('/images');
+  await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
   const first = Promise.withResolvers<void>();
   const remaining = Promise.withResolvers<void>();
   let started = 0;
