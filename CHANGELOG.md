@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.4.0](https://github.com/nota9x/hearth/compare/v0.3.0...v0.4.0) (2027-01-02)
+
+### Features
+
+- **Local delivery:** Set `127.0.0.1` as the default delivery domain during local bootstrap so you can share images without configuring a domain first. Existing delivery domains stay unchanged. ([#58](https://github.com/nota9x/hearth/pull/58), [1028541](https://github.com/nota9x/hearth/commit/1028541be4bd50c7e05cdfeef33475a57e7b242c))
+- **Prebuilt Workers:** Deploy the web, delivery, and maintenance Workers from separate ZIP files without rebuilding Hearth. Each release includes checksums and signed build provenance. The web bundle also includes static assets and database migrations. ([#62](https://github.com/nota9x/hearth/pull/62), [41c3d62](https://github.com/nota9x/hearth/commit/41c3d62c1bafd3830f34900189159a7b05618fa8))
+
+### Bug Fixes
+
+- **Administrator setup:** Check for an existing administrator before `pnpm bootstrap` asks for a display name. ([cb7a5b8](https://github.com/nota9x/hearth/commit/cb7a5b88ec459d077957c6616964c8f31919a705))
+- **Installer verification:** Check that the saved delivery URL matches the verification image’s domain and alias before requesting it. ([8c23a1e](https://github.com/nota9x/hearth/commit/8c23a1eb0aae4581e181248d7549a6df38930723))
+- **Local startup and tests:** Start services in sequence to prevent simultaneous access to the shared SQLite database. Fix intermittent test failures by reading delivery responses as they arrive and waiting for dashboard and onboarding controls to become interactive. ([#178](https://github.com/nota9x/hearth/pull/178), [ae04163](https://github.com/nota9x/hearth/commit/ae04163c741f1a5f4bc92852e859c80fe77c0d03))
+
 ## [0.3.0](https://github.com/nota9x/hearth/compare/v0.2.0...v0.3.0) (2026-10-23)
 
 ### ⚠ BREAKING CHANGES
