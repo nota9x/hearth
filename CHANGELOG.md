@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.1](https://github.com/nota9x/hearth/compare/v0.4.0...v0.4.1) (2027-01-02)
+
+This is the first published release since v0.3.0. It brings the [0.4.0 changes](https://github.com/nota9x/hearth/blob/v0.4.1/CHANGELOG.md#040-2027-01-02), including prebuilt web, delivery, and maintenance Workers. Download the ZIPs, SHA-256 checksums, and signed provenance from the release assets.
+
+### Bug Fixes
+
+- **Release publishing:** Look up unpublished drafts by release ID so the workflow can build and attest the Worker bundles before publishing. ([#294](https://github.com/nota9x/hearth/pull/294), [5245775](https://github.com/nota9x/hearth/commit/52457756af312249794981e97c3ae05282157daa))
+
 ## [0.4.0](https://github.com/nota9x/hearth/compare/v0.3.0...v0.4.0) (2027-01-02)
 
 ### Features
