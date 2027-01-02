@@ -2,7 +2,7 @@
 
 ## [0.4.1](https://github.com/nota9x/hearth/compare/v0.4.0...v0.4.1) (2027-01-02)
 
-This is the first published release since v0.3.0. It brings the [0.4.0 changes](https://github.com/nota9x/hearth/blob/v0.4.1/CHANGELOG.md#040-2027-01-02), including prebuilt web, delivery, and maintenance Workers. Download the ZIPs, SHA-256 checksums, and signed provenance from the release assets.
+This is the first published release since v0.3.0. It brings the [0.4.0 changes](https://github.com/nota9x/hearth/blob/64e4cc452e80dc0cc7de4b803dad77c6b6736b58/CHANGELOG.md), including prebuilt web, delivery, and maintenance Workers. Download the ZIPs, SHA-256 checksums, and signed provenance from the release assets.
 
 ### Bug Fixes
 
