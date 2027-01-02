@@ -125,16 +125,14 @@
 <div class="notification-deck" bind:this={deck} aria-label="Notifications">
   {#each $notify.slice(0, 4) as card, index (card.id)}
     <div
-      class="card-position"
-      class:active={index === 0}
+      class={index === 0 ? 'card-position active' : 'card-position'}
       style:--depth={index}
       style:z-index={4 - index}
       aria-hidden={index !== 0}
       inert={index !== 0}
     >
       <div
-        class="toast"
-        class:background={index !== 0}
+        class={index === 0 ? 'toast' : 'toast background'}
         data-kind={card.kind}
         onintrostart={(event) => {
           const position = event.currentTarget.parentElement!;
@@ -151,9 +149,9 @@
         transition:surfaceMotion
       >
         {#if index === 0}
-          {@const Icon = icons[card.kind]}
-          {@const hasDetails = (card.items?.length ?? 0) > 1}
-          {@const showDetails = expanded === card.id || !hasDetails}
+          {const Icon = $derived(icons[card.kind])}
+          {const hasDetails = $derived((card.items?.length ?? 0) > 1)}
+          {const showDetails = $derived(expanded === card.id || !hasDetails)}
           <section
             {@attach measure}
             aria-label={`${titles[card.kind]} notification`}
@@ -172,8 +170,9 @@
                 {#if hasDetails}
                   <button
                     type="button"
-                    class="icon-button compact"
-                    class:expanded={expanded === card.id}
+                    class={expanded === card.id
+                      ? 'icon-button compact expanded'
+                      : 'icon-button compact'}
                     aria-label={expanded === card.id
                       ? 'Hide details'
                       : 'Show details'}

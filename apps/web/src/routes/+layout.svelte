@@ -145,7 +145,7 @@
     </div>
     <aside
       id="main-navigation"
-      class:open={menu}
+      class={menu ? 'open' : undefined}
       inert={mobile.current && !menu}
     >
       <Brand name={data.siteName} href="/" />
@@ -153,7 +153,7 @@
         {#each navigation as item (item.href)}<a
             href={item.href}
             onclick={() => (menu = false)}
-            class:active={activeNavigation === item.href}
+            class={activeNavigation === item.href ? 'active' : undefined}
           >
             {#if activeNavigation === item.href}<span
                 class="navigation-indicator"
@@ -170,7 +170,7 @@
         {#if data.user.role === 'admin'}<a
             href="/admin"
             onclick={() => (menu = false)}
-            class:active={activeNavigation === '/admin'}
+            class={activeNavigation === '/admin' ? 'active' : undefined}
           >
             {#if activeNavigation === '/admin'}<span
                 class="navigation-indicator"

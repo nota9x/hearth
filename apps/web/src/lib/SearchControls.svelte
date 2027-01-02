@@ -249,8 +249,7 @@
       ontoggle={fitPopovers}
     >
       <summary
-        class="search-trigger"
-        class:active={sort !== 'newest'}
+        class={sort === 'newest' ? 'search-trigger' : 'search-trigger active'}
         aria-label={`Sort ${plural}: ${sortOptions[sort]}`}
         title={`Sort ${plural}`}
       >
@@ -281,8 +280,7 @@
       ontoggle={fitPopovers}
     >
       <summary
-        class="search-trigger"
-        class:active={active.length > 0}
+        class={active.length > 0 ? 'search-trigger active' : 'search-trigger'}
         aria-label={`Filter ${plural}${active.length > 0 ? `: ${active.length} active` : ''}`}
         title={`Filter ${plural}`}
       >

@@ -58,10 +58,18 @@
   bind:open
   ontoggle={positionMenu}
 >
-  <summary class="icon-button" class:compact aria-label={label} {title}>
+  <summary
+    class={compact ? 'icon-button compact' : 'icon-button'}
+    aria-label={label}
+    {title}
+  >
     <MoreHorizontal size={17} />
   </summary>
-  <div class="action-popover" class:above inert={!open} aria-hidden={!open}>
+  <div
+    class={above ? 'action-popover above' : 'action-popover'}
+    inert={!open}
+    aria-hidden={!open}
+  >
     {@render children(closeMenu)}
   </div>
 </details>

@@ -375,7 +375,7 @@
 />
 <div class="rows domain-list" aria-busy={!!navigating.to || busy}>
   {#each result.domains as domain (domain.id)}
-    {@const status = domain.enabled ? domain.health : 'disabled'}
+    {const status = $derived(domain.enabled ? domain.health : 'disabled')}
     <article
       class="row domain-row"
       aria-label={`Delivery domain ${domain.hostname}`}
@@ -804,10 +804,10 @@
           </label>{/if}
         <div class="toolbar">
           <button
-            class:danger={modal === 'remove' ||
-              (modal === 'availability' && target.enabled)}
-            class:primary={modal === 'primary' ||
-              (modal === 'availability' && !target.enabled)}
+            class={modal === 'remove' ||
+            (modal === 'availability' && target.enabled)
+              ? 'danger'
+              : 'primary'}
             type="submit"
             disabled={busy}
           >

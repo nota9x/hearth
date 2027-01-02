@@ -47,8 +47,7 @@
 </script>
 
 <button
-  class:icon-button={!showLabel}
-  class:compact
+  class={{ 'icon-button': !showLabel, compact }}
   type="button"
   {disabled}
   onclick={copy}

@@ -756,8 +756,9 @@
     ]}
   />{/snippet}
 {#snippet gallery()}{#if displayedImages.length > 0}<div
-      class="gallery"
-      class:preview-gallery={data.section === 'overview' || !!data.member}
+      class={data.section === 'overview' || !!data.member
+        ? 'gallery preview-gallery'
+        : 'gallery'}
     >
       {#each displayedImages as image (image.id)}<ImageCard
           {image}
@@ -993,8 +994,9 @@
           <button type="button" onclick={close} disabled={busy}>
             Cancel
           </button><button
-            class:danger={['delete', 'alias-delete'].includes(modal)}
-            class:primary={!['delete', 'alias-delete'].includes(modal)}
+            class={modal === 'delete' || modal === 'alias-delete'
+              ? 'danger'
+              : 'primary'}
             disabled={busy ||
               (['expiry', 'link-expiry', 'alias'].includes(modal) &&
                 (expiryOptionsLoading ||

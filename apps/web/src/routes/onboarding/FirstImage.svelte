@@ -148,7 +148,7 @@
   });
 </script>
 
-<div class="first-image" class:done={status === 'verified'}>
+<div class={status === 'verified' ? 'first-image done' : 'first-image'}>
   {#if status === 'verified'}
     <div class="milestone-icon success" aria-hidden="true">
       <Check size={42} />

@@ -321,13 +321,17 @@
               : 'Cancel'}
           </button>
           <button
-            class:danger={modal === 'findings'
-              ? deletions + retirements > 0
-              : modal !== 'invite' &&
-                (modal !== 'finding' ||
-                  ['orphan', 'missing'].includes(finding?.kind ?? ''))}
-            class:primary={modal === 'invite' ||
-              (modal === 'findings' && deletions + retirements === 0)}
+            class={{
+              danger:
+                modal === 'findings'
+                  ? deletions + retirements > 0
+                  : modal !== 'invite' &&
+                    (modal !== 'finding' ||
+                      ['orphan', 'missing'].includes(finding?.kind ?? '')),
+              primary:
+                modal === 'invite' ||
+                (modal === 'findings' && deletions + retirements === 0),
+            }}
             disabled={busy ||
               (modal !== 'finding' && modal !== 'findings' && !token)}
           >

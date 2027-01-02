@@ -48,7 +48,7 @@
 </script>
 
 {#snippet row(item: NotificationItem)}
-  {@const Icon = icons[item.state]}
+  {const Icon = $derived(icons[item.state])}
   <div class="item-row" data-state={item.state}>
     <span class="item-icon">
       {#key Icon}<span transition:fadeMotion={{ enabled: visible }}>
@@ -75,11 +75,14 @@
         </p>{/if}
     </div>
     {#if item.action}
-      {@const ActionIcon = item.action.kind === 'retry' ? RotateCcw : X}
+      {const ActionIcon = $derived(
+        item.action.kind === 'retry' ? RotateCcw : X,
+      )}
       <button
         type="button"
-        class="icon-button compact row-action"
-        class:quiet={item.action.kind === 'cancel'}
+        class={item.action.kind === 'cancel'
+          ? 'icon-button compact row-action quiet'
+          : 'icon-button compact row-action'}
         aria-label={item.action.label}
         title={item.action.label}
         onclick={() =>
@@ -93,7 +96,11 @@
   </div>
 {/snippet}
 
-<div class="notification-items" class:single={items.length === 1}>
+<div
+  class={items.length === 1
+    ? 'notification-items single'
+    : 'notification-items'}
+>
   {#if items.length === 1}
     {@render row(items[0])}
   {:else}

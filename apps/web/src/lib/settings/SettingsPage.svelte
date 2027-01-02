@@ -119,7 +119,7 @@
     if (dirty && !bypass && !discarding) event.preventDefault();
   }}
 />
-<div class="settings-page" class:settings-page-admin={admin}>
+<div class={admin ? 'settings-page settings-page-admin' : 'settings-page'}>
   <div class="settings-page-heading">
     <h1>Settings</h1>
   </div>

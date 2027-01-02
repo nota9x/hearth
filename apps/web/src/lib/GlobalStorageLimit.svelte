@@ -137,8 +137,7 @@
     {/if}
     <p
       id="capacity-error"
-      class:error={!!validation}
-      class="settings-message"
+      class={validation ? 'settings-message error' : 'settings-message'}
       role="status"
     >
       {#if dirty && validation}{validation}

@@ -357,8 +357,10 @@
   <nav class="journey" aria-label="Setup progress">
     <ol>
       {#each stages as stage (stage.index)}<li
-          class:current={step === stage.index}
-          class:completed={completed.includes(stage.index)}
+          class={{
+            current: step === stage.index,
+            completed: completed.includes(stage.index),
+          }}
         >
           <button
             type="button"
@@ -524,7 +526,7 @@
                   aria-invalid={!!nameError}
                 />
               </label>
-              <p id="name-help" class:error={!!nameError}>
+              <p id="name-help" class={nameError ? 'error' : undefined}>
                 {data.displayNameRestricted
                   ? 'Display name changes are disabled by your administrator.'
                   : nameError || 'You can change this later in Settings.'}
@@ -533,8 +535,7 @@
           {:else if step === 3}
             <fieldset class="choices">
               <legend>Your delivery selection</legend><label
-                class="choice"
-                class:selected={domainId === null}
+                class={domainId === null ? 'choice selected' : 'choice'}
               >
                 <input
                   type="radio"
@@ -550,8 +551,7 @@
                   </small>
                 </span><span class="choice-mark"><Check size={15} /></span>
               </label>{#each data.available as domain (domain.id)}<label
-                  class="choice"
-                  class:selected={domainId === domain.id}
+                  class={domainId === domain.id ? 'choice selected' : 'choice'}
                 >
                   <input
                     type="radio"
@@ -607,8 +607,9 @@
               <legend>
                 Default image expiration
               </legend>{#each choices as [value, label] (value)}<label
-                  class="choice"
-                  class:selected={expiry === value && !customDuration}
+                  class={expiry === value && !customDuration
+                    ? 'choice selected'
+                    : 'choice'}
                 >
                   <input
                     type="radio"
@@ -630,8 +631,7 @@
                     </small>
                   </span><span class="choice-mark"><Check size={15} /></span>
                 </label>{/each}<label
-                class="choice"
-                class:selected={customDuration}
+                class={customDuration ? 'choice selected' : 'choice'}
               >
                 <input
                   type="radio"

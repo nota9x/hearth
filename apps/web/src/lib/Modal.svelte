@@ -122,7 +122,10 @@
     class="modal-backdrop"
     transition:transition|global={{ backdrop: true }}
   ></div>
-  <div class="dialog-surface" class:wide transition:transition|global>
+  <div
+    class={wide ? 'dialog-surface wide' : 'dialog-surface'}
+    transition:transition|global
+  >
     <div class="dialog-heading">
       <h2>{title}</h2>
       <button

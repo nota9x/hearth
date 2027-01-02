@@ -158,7 +158,7 @@
 />
 <div class="rows domain-list" aria-busy={!!navigating.to || busy}>
   {#each result.domains as domain (domain.id)}
-    {@const status = domain.enabled ? domain.health : 'disabled'}
+    {const status = $derived(domain.enabled ? domain.health : 'disabled')}
     <article
       class="row domain-row"
       aria-label={`Delivery domain ${domain.hostname}`}

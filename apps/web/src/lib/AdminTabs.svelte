@@ -17,7 +17,7 @@
 
 <nav class="admin-tabs" aria-label="Administration">
   {#each adminTabs as [key, label] (key)}<a
-      class:active={section === key}
+      class={section === key ? 'active' : undefined}
       href={key === 'overview' ? '/admin' : `/admin/${key}`}
     >
       {#if section === key}<span

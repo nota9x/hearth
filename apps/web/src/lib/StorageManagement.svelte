@@ -340,8 +340,7 @@
     </div>
   </dl>
   {#if capacity.limitBytes !== null && percent >= 80}<p
-      class="capacity-warning"
-      class:error={percent >= 100}
+      class={percent >= 100 ? 'capacity-warning error' : 'capacity-warning'}
       role="status"
     >
       <TriangleAlert size={18} aria-hidden="true" />
@@ -441,8 +440,7 @@
   <section class="storage-health" aria-label="Storage health & maintenance">
     <div class="health-heading">
       <div
-        class="condition"
-        class:needs-attention={attention}
+        class={attention ? 'condition needs-attention' : 'condition'}
         role="status"
         aria-atomic="true"
       >
@@ -546,8 +544,8 @@
             as these are resolved.
           </p>{/if}
         <div class="findings-list">
-          {#each visibleFindings as finding (finding.id)}{@const description =
-              findingText(finding.kind)}
+          {#each visibleFindings as finding (finding.id)}{const description =
+              $derived(findingText(finding.kind))}
             <article class="finding-card">
               <div class="finding-heading">
                 <div class="finding-description">
@@ -555,7 +553,9 @@
                   <p>{description[1]}</p>
                 </div>
                 <button
-                  class:danger={['orphan', 'missing'].includes(finding.kind)}
+                  class={finding.kind === 'orphan' || finding.kind === 'missing'
+                    ? 'danger'
+                    : undefined}
                   disabled={busy}
                   onclick={() => resolve(finding.id)}
                 >
