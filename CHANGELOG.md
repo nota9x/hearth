@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/nota9x/hearth/compare/v0.4.0...v0.4.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **release:** select unpublished drafts by release ID ([#294](https://github.com/nota9x/hearth/issues/294)) ([5245775](https://github.com/nota9x/hearth/commit/52457756af312249794981e97c3ae05282157daa))
+
 ## [0.4.0](https://github.com/nota9x/hearth/compare/v0.3.0...v0.4.0) (2027-01-02)
 
 ### Features
